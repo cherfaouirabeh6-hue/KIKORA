@@ -404,6 +404,60 @@ if(localStorage.getItem("kikora-theme")==="light"){
  document.body.classList.add("light");
  document.getElementById("theme").textContent="🌙";
 }
+const KIKORA_API = "https://kikora-api.cherfaouirabeh6.workers.dev";
+
+async function loadKikoraMatches() {
+ const card = document.querySelector("#matches .card");
+ card.textContent = "Loading matches...";
+
+ try {
+  const today = new Intl.DateTimeFormat("en-CA", {
+   timeZone: "Africa/Algiers"
+  }).format(new Date());
+
+  const response = await fetch(
+   `${KIKORA_API}/api/fixtures?date=${today}&timezone=Africa/Algiers`
+  );
+
+  if (!response.ok) throw new Error("API error");
+
+  const data = await response.json();
+
+  card.innerHTML = "";
+
+  if (!data.response || data.response.length === 0) {
+   card.textContent = "No matches scheduled today.";
+   return;
+  }
+
+  data.response.forEach(match => {
+   const item = document.createElement("div");
+   item.style.cssText =
+    "padding:16px;margin:12px 0;background:var(--surface2);border-radius:12px;text-align:center";
+
+   const league = document.createElement("p");
+   league.textContent = match.league.name;
+
+   const teams = document.createElement("h3");
+   teams.textContent =
+    match.teams.home.name + "  " +
+    (match.goals.home ?? "-") + " : " +
+    (match.goals.away ?? "-") + "  " +
+    match.teams.away.name;
+
+   const status = document.createElement("small");
+   status.textContent = match.fixture.status.long;
+
+   item.append(league, teams, status);
+   card.appendChild(item);
+  });
+
+ } catch (error) {
+  card.textContent = "Could not load matches. Please try again.";
+ }
+}
+
+loadKikoraMatches();
 </script>
 </body>
 </html>
