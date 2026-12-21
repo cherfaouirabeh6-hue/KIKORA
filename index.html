@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d0a">
+<meta name="description" content="KIKORA - Your ultimate football destination">
+<title>KIKORA | Football World</title>
+
+<style>
+:root{
+ --bg:#080d0a;
+ --surface:#111a14;
+ --surface2:#19251d;
+ --text:#f3f8f4;
+ --muted:#91a197;
+ --green:#20e477;
+ --border:#25342a;
+}
+body.light{
+ --bg:#f2f7f3;
+ --surface:#ffffff;
+ --surface2:#e6f0e8;
+ --text:#142019;
+ --muted:#65756a;
+ --green:#079b4c;
+ --border:#d7e3da;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ transition:background .25s,color .25s;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
+ background:var(--surface);
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.logo{
+ font-size:27px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.logo span{color:var(--green)}
+nav{display:flex;gap:25px}
+nav a{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:14px;
+ font-weight:bold;
+}
+nav a:hover{color:var(--green)}
+.actions{display:flex;gap:9px;align-items:center}
+.control{
+ background:var(--surface2);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:10px 12px;
+}
+.control:hover{border-color:var(--green)}
+.hero{
+ width:86%;
+ min-height:370px;
+ margin:35px auto;
+ border-radius:22px;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(4,12,7,.96),rgba(4,12,7,.35)),
+ url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=85") center/cover;
+ display:flex;
+ align-items:center;
+ padding:45px;
+}
+[dir="rtl"] .hero{
+ background:
+ linear-gradient(270deg,rgba(4,12,7,.96),rgba(4,12,7,.35)),
+ url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+.hero-content{max-width:560px}
+.tag{
+ color:var(--green);
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+h1{
+ font-size:clamp(38px,6vw,66px);
+ line-height:1.12;
+ margin:18px 0;
+}
+h1 span{color:var(--green)}
+.hero p{color:#c0cec4;line-height:1.8}
+.primary{
+ background:var(--green);
+ color:#06130a;
+ border:0;
+ border-radius:9px;
+ padding:14px 22px;
+ font-weight:bold;
+ margin-top:12px;
+}
+.primary:hover{opacity:.85}
+.container{width:86%;margin:48px auto}
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:22px;
+}
+h2{font-size:24px;margin:0}
+.section-head small{color:var(--green);font-weight:bold}
+.card{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:23px;
+}
+.notice{color:var(--muted);font-size:14px;line-height:1.7}
+.search{
+ width:100%;
+ background:var(--surface2);
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:11px;
+ padding:15px;
+ outline:none;
+ margin-bottom:20px;
+}
+.search:focus{border-color:var(--green)}
+.features{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.feature{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:23px;
+ transition:.2s;
+}
+.feature:hover{
+ transform:translateY(-4px);
+ border-color:var(--green);
+}
+.feature .emoji{font-size:30px}
+.feature h3{font-size:17px}
+.feature p{color:var(--muted);font-size:13px;line-height:1.6}
+footer{
+ border-top:1px solid var(--border);
+ padding:35px 7%;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+}
+footer strong{color:var(--green)}
+@media(max-width:800px){
+ header{padding:0 4%;height:68px}
+ nav{display:none}
+ .hero{width:92%;padding:26px;min-height:330px}
+ .container{width:92%}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .logo{font-size:23px}
+ .control{padding:9px 8px;font-size:12px}
+}
+@media(max-width:390px){
+ .features{grid-template-columns:1fr}
+ .hero{padding:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">KI<span>K</span>ORA<span>.</span></div>
+
+ <nav>
+  <a href="#home" data-i="home">Home</a>
+  <a href="#matches" data-i="matches">Matches</a>
+  <a href="#players" data-i="players">Players</a>
+  <a href="#clubs" data-i="clubs">Clubs</a>
+  <a href="#news" data-i="news">News</a>
+ </nav>
+
+ <div class="actions">
+  <select class="control" id="language" aria-label="Language">
+   <option value="en">EN</option>
+   <option value="ar">AR</option>
+   <option value="fr">FR</option>
+  </select>
+  <button class="control" id="theme" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag" data-i="welcome">WELCOME TO KIKORA</div>
+  <h1><span data-i="hero1">THE WORLD OF</span><br>
+  <span data-i="hero2">FOOTBALL.</span></h1>
+  <p data-i="description">
+   Discover football. Explore players, follow clubs and experience the beautiful game in one place.
+  </p>
+  <button class="primary" onclick="goMatches()" data-i="explore">
+   EXPLORE NOW →
+  </button>
+ </div>
+</section>
+
+<section class="container" id="matches">
+ <div class="section-head">
+  <h2>⚡ <span data-i="matchtitle">Match Center</span></h2>
+  <small data-i="football">FOOTBALL</small>
+ </div>
+ <div class="card">
+  <h3 data-i="coming">Match data coming soon</h3>
+  <p class="notice" data-i="matchdesc">
+   Live scores and fixtures will appear here after connecting the football API.
+  </p>
+ </div>
+</section>
+
+<section class="container" id="players">
+ <div class="section-head">
+  <h2>✦ <span data-i="discover">Discover</span></h2>
+  <small data-i="exploregame">EXPLORE THE GAME</small>
+ </div>
+
+ <input class="search" id="search" type="search"
+  data-placeholder="searchplaceholder"
+  placeholder="Search players, clubs and competitions...">
+
+ <div class="features" id="features">
+
+  <div class="feature" data-name="players">
+   <div class="emoji">👤</div>
+   <h3 data-i="players">Players</h3>
+   <p data-i="playerdesc">Player profiles and statistics.</p>
+  </div>
+
+  <div class="feature" id="clubs" data-name="clubs">
+   <div class="emoji">🛡️</div>
+   <h3 data-i="clubs">Clubs</h3>
+   <p data-i="clubdesc">Explore football clubs around the world.</p>
+  </div>
+
+  <div class="feature" data-name="competitions">
+   <div class="emoji">🏆</div>
+   <h3 data-i="competitions">Competitions</h3>
+   <p data-i="competitiondesc">Discover leagues and tournaments.</p>
+  </div>
+
+  <div class="feature" id="news" data-name="news">
+   <div class="emoji">📰</div>
+   <h3 data-i="news">Football News</h3>
+   <p data-i="newsdesc">Stay connected to the football world.</p>
+  </div>
+
+ </div>
+ <p class="notice" id="noresults" hidden data-i="noresults">
+  No results found.
+ </p>
+</section>
+
+<footer>
+ <div class="logo">KI<span>K</span>ORA<span>.</span></div>
+ <p data-i="slogan">Football. Stats. Everything.</p>
+ <p>© 2026 KIKORA. <span data-i="rights">All rights reserved.</span></p>
+</footer>
+
+<script>
+const translations = {
+ en:{
+  home:"Home",matches:"Matches",players:"Players",clubs:"Clubs",
+  news:"News",welcome:"WELCOME TO KIKORA",
+  hero1:"THE WORLD OF",hero2:"FOOTBALL.",
+  description:"Discover football. Explore players, follow clubs and experience the beautiful game in one place.",
+  explore:"EXPLORE NOW →",matchtitle:"Match Center",
+  football:"FOOTBALL",coming:"Match data coming soon",
+  matchdesc:"Live scores and fixtures will appear here after connecting the football API.",
+  discover:"Discover",exploregame:"EXPLORE THE GAME",
+  searchplaceholder:"Search players, clubs and competitions...",
+  playerdesc:"Player profiles and statistics.",
+  clubdesc:"Explore football clubs around the world.",
+  competitions:"Competitions",
+  competitiondesc:"Discover leagues and tournaments.",
+  newsdesc:"Stay connected to the football world.",
+  noresults:"No results found.",
+  slogan:"Football. Stats. Everything.",
+  rights:"All rights reserved."
+ },
+ ar:{
+  home:"الرئيسية",matches:"المباريات",players:"اللاعبون",
+  clubs:"الأندية",news:"الأخبار",
+  welcome:"مرحباً بك في KIKORA",
+  hero1:"عالم",hero2:"كرة القدم.",
+  description:"اكتشف كرة القدم، تعرف على اللاعبين وتابع الأندية وعش شغف اللعبة في مكان واحد.",
+  explore:"اكتشف الآن ←",matchtitle:"مركز المباريات",
+  football:"كرة القدم",coming:"بيانات المباريات قريباً",
+  matchdesc:"ستظهر النتائج المباشرة والمباريات هنا بعد ربط واجهة بيانات كرة القدم.",
+  discover:"اكتشف",exploregame:"اكتشف عالم اللعبة",
+  searchplaceholder:"ابحث عن اللاعبين والأندية والبطولات...",
+  playerdesc:"ملفات اللاعبين وإحصائياتهم.",
+  clubdesc:"اكتشف أندية كرة القدم حول العالم.",
+  competitions:"البطولات",
+  competitiondesc:"اكتشف الدوريات والبطولات.",
+  newsdesc:"ابق على اطلاع بأخبار كرة القدم.",
+  noresults:"لم يتم العثور على نتائج.",
+  slogan:"كرة القدم. الإحصائيات. كل شيء.",
+  rights:"جميع الحقوق محفوظة."
+ },
+ fr:{
+  home:"Accueil",matches:"Matchs",players:"Joueurs",
+  clubs:"Clubs",news:"Actualités",
+  welcome:"BIENVENUE SUR KIKORA",
+  hero1:"LE MONDE DU",hero2:"FOOTBALL.",
+  description:"Découvrez le football, explorez les joueurs et suivez les clubs dans un seul endroit.",
+  explore:"DÉCOUVRIR →",matchtitle:"Centre des matchs",
+  football:"FOOTBALL",coming:"Données des matchs bientôt disponibles",
+  matchdesc:"Les scores en direct et les calendriers apparaîtront ici après la connexion à l'API.",
+  discover:"Découvrir",exploregame:"EXPLOREZ LE JEU",
+  searchplaceholder:"Rechercher joueurs, clubs et compétitions...",
+  playerdesc:"Profils et statistiques des joueurs.",
+  clubdesc:"Découvrez les clubs de football du monde entier.",
+  competitions:"Compétitions",
+  competitiondesc:"Découvrez les ligues et les tournois.",
+  newsdesc:"Restez informé de l'actualité du football.",
+  noresults:"Aucun résultat trouvé.",
+  slogan:"Football. Statistiques. Tout.",
+  rights:"Tous droits réservés."
+ }
+};
+
+function setLanguage(lang){
+ const t=translations[lang] || translations.en;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.dataset.i;
+  if(t[key]) el.textContent=t[key];
+ });
+
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{
+  const key=el.dataset.placeholder;
+  if(t[key]) el.placeholder=t[key];
+ });
+
+ localStorage.setItem("kikora-language",lang);
+ searchCards();
+}
+
+document.getElementById("language").addEventListener("change",e=>{
+ setLanguage(e.target.value);
+});
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ document.getElementById("theme").textContent=light?"🌙":"☀️";
+ localStorage.setItem("kikora-theme",light?"light":"dark");
+}
+
+function goMatches(){
+ document.getElementById("matches").scrollIntoView({behavior:"smooth"});
+}
+
+function searchCards(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ let count=0;
+
+ document.querySelectorAll(".feature").forEach(card=>{
+  const content=(card.innerText+" "+card.dataset.name).toLowerCase();
+  const show=content.includes(q);
+  card.style.display=show?"block":"none";
+  if(show) count++;
+ });
+
+ document.getElementById("noresults").hidden=count!==0;
+}
+
+document.getElementById("search").addEventListener("input",searchCards);
+
+const savedLang=localStorage.getItem("kikora-language")||"en";
+document.getElementById("language").value=savedLang;
+setLanguage(savedLang);
+
+if(localStorage.getItem("kikora-theme")==="light"){
+ document.body.classList.add("light");
+ document.getElementById("theme").textContent="🌙";
+}
+</script>
+</body>
+</html>
